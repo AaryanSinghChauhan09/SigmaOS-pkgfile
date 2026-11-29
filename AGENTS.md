@@ -1,0 +1,26 @@
+# AGENTS — SigmaOS-pkgfile
+
+File-to-package lookup for SigmaOS inspired by Arch pkgfile.
+
+Automated agents working on this component must:
+- Maintain bash compatibility (POSIX sh where possible).
+- Keep all code and documentation SigmaOS-native.
+- Follow SOLID, DRY, KISS, YAGNI principles.
+- Run `bash -n sigmaos-pkgfile` to verify syntax before committing.
+- Keep `COMPONENT.toml`, `README.md` (`## See Also`), and `tools-sigmaos.sh` up to date.
+
+## Build & Test
+
+```sh
+bash -n sigmaos-pkgfile
+./sigmaos-pkgfile --help
+./sigmaos-pkgfile --update
+./sigmaos-pkgfile /usr/bin/bash
+```
+
+## Rules
+
+- GPL-3.0-or-later license.
+- No hardcoded secrets — env vars or secret manager only.
+- Fail-fast errors; secure defaults.
+- Component manifest: `COMPONENT.toml`.

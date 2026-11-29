@@ -1,0 +1,16 @@
+[component]
+kind = "tool"
+version = "0.1.0"
+format = "shell"
+id = "sigmaos-pkgfile"
+license = "GPL-3.0-or-later"
+description = "SigmaOS file-to-package lookup tool inspired by Arch pkgfile. Finds which package owns a file using local database or remote sync."
+
+[contract]
+provides = ["file-lookup", "pkgfile", "package-owner"]
+depends_on = ["sigmaos-pacman", "sigmaos-pm"]
+
+[maturity]
+status = "alpha"
+test_evidence = "shell script, bash -n syntax check"
+next_milestone = "Add remote database sync, AUR file search, content search"
