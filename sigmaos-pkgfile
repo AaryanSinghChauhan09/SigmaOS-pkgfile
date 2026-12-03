@@ -40,7 +40,10 @@ update_db() {
     mkdir -p "$(dirname "$PKGFILE_DB")"
 
     # Detect package manager and update accordingly
-    if command -v pacman &>/dev/null; then
+    if command -v sigmaos-pacman >/dev/null 2>&1; then
+        # SigmaOS: build the db from the localdb files lists
+        generate_local_db
+    elif command -v pacman &>/dev/null; then
         # Arch/pacman: download pkgfile database
         local db_url="${PKGFILE_URL}x86_64/pkgfile.db.tar.gz"
         if curl -fsSL "$db_url" | tar -xz -C /tmp; then
@@ -72,7 +75,18 @@ generate_local_db() {
     local tmpdb="/tmp/pkgfile-local.db"
     > "$tmpdb"
 
-    if command -v pacman &>/dev/null; then
+    if command -v sigmaos-pacman &>/dev/null; then
+        # SigmaOS: localdb per-package files lists
+        local localdb="${SIGMAOS_LOCALDB:-/var/lib/sigmaos/pacman/local}"
+        local files pkg path
+        for files in "$localdb"/*/files; do
+            [[ -f "$files" ]] || continue
+            pkg="$(basename "$(dirname "$files")")"
+            while IFS= read -r path; do
+                [[ -n "$path" ]] && echo "/$path $pkg" >> "$tmpdb"
+            done < "$files"
+        done
+    elif command -v pacman &>/dev/null; then
         # Arch: use pacman -Ql
         pacman -Ql | awk '{print $2, $1}' | while read -r file pkg; do
             echo "$file $pkg" >> "$tmpdb"
@@ -152,7 +166,10 @@ search_file() {
 list_package_files() {
     local pkg="$1"
 
-    if command -v pacman &>/dev/null; then
+    if command -v sigmaos-pacman &>/dev/null; then
+        # localdb stores paths without a leading slash; match pacman -Ql
+        sigmaos-pacman files "$pkg" | sed 's|^|/|'
+    elif command -v pacman &>/dev/null; then
         pacman -Ql "$pkg" | awk '{print $2}'
     elif command -v dpkg &>/dev/null; then
         dpkg -L "$pkg" | grep -v '^/\.$'
