@@ -46,14 +46,16 @@ update_db() {
     elif command -v pacman &>/dev/null; then
         # Arch/pacman: download pkgfile database
         local db_url="${PKGFILE_URL}x86_64/pkgfile.db.tar.gz"
-        if curl -fsSL "$db_url" | tar -xz -C /tmp; then
-            mv /tmp/pkgfile.db* "$PKGFILE_DB" 2>/dev/null || true
+        local xdir; xdir="$(mktemp -d)"
+        if curl -fsSL "$db_url" | tar -xz -C "$xdir"; then
+            mv "$xdir"/pkgfile.db* "$PKGFILE_DB" 2>/dev/null || true
             log_info "Database updated"
         else
             log_warn "Failed to download pkgfile database"
             # Fall back to local pacman database
             generate_local_db
         fi
+        rm -rf "$xdir"
     elif command -v apt-get &>/dev/null; then
         # Debian/apt: use apt-file
         if command -v apt-file &>/dev/null; then
@@ -72,7 +74,7 @@ update_db() {
 generate_local_db() {
     log_info "Generating local file database..."
 
-    local tmpdb="/tmp/pkgfile-local.db"
+    local tmpdb; tmpdb="$(mktemp)"
     > "$tmpdb"
 
     if command -v sigmaos-pacman &>/dev/null; then
