@@ -1,6 +1,6 @@
 ---
 name: sigmaos-pkgfile-maintenance
-description: Maintain SigmaOS-pkgfile (sigmaos): File-to-package lookup for SigmaOS. Finds which package owns a file using local database or remote sync. Inspired by Arch Linux pkgfile.
+description: "Maintain SigmaOS-pkgfile (sigmaos): File-to-package lookup for SigmaOS. Finds which package owns a file using local database or remote sync. Inspired by Arch Linux pkgfile."
 ---
 
 # SigmaOS-pkgfile Maintenance & Parity Skill
