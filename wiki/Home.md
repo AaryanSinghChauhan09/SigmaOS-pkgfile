@@ -4,7 +4,7 @@ File-to-package lookup for SigmaOS. Finds which package owns a file using local 
 
 ## Overview
 
-`SigmaOS-pkgfile` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-pkgfile` — File-to-package lookup for SigmaOS. Finds which package owns a file using local database or remote sync. Inspired by Arch Linux pkgfile. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
