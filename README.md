@@ -46,6 +46,6 @@ The tool maintains a database at `/var/cache/sigmaos/pkgfile.db` mapping files t
 
 ## See Also
 
-- [[SigmaOS-pacman]] - Arch package manager wrapper
-- [[SigmaOS-pm]] - Package manager dispatcher
-- [[SigmaOS-pkg-solver]] - Dependency solver
+- [SigmaOS-pacman](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman) - Arch package manager wrapper
+- [SigmaOS-pm](https://github.com/AaryanSinghChauhan09/SigmaOS-pm) - Package manager dispatcher
+- [SigmaOS-pkg-solver](https://github.com/AaryanSinghChauhan09/SigmaOS-pkg-solver) - Dependency solver
