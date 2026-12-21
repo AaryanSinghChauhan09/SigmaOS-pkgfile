@@ -1,6 +1,6 @@
 # SigmaOS-pkgfile Component Wiki
 
-File-to-package lookup for SigmaOS. Finds which package owns a file using local database or remote sync. Inspired by Arch Linux pkgfile.
+File-to-package lookup for SigmaOS. Finds which package owns a file using local database or remote sync. Inspired by Arch Linux pkgfile
 
 ## Overview
 
