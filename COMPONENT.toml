@@ -8,6 +8,7 @@ kind = "package_manager"
 version = "0.1.0"
 format = "bash"
 id = "sigmaos-pkgfile"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "File-to-package lookup for SigmaOS. Finds which package owns a file using local database or remote sync. Inspired by Arch Linux pkgfile."
 
