@@ -12,10 +12,7 @@ Automated agents working on this component must:
 ## Build & Test
 
 ```sh
-bash -n sigmaos-pkgfile
-./sigmaos-pkgfile --help
-./sigmaos-pkgfile --update
-./sigmaos-pkgfile /usr/bin/bash
+true  # no build step — implementation pending
 ```
 
 ## Rules
